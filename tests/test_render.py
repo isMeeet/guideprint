@@ -330,7 +330,17 @@ def test_cli_rejects_invalid_layout_values(
     assert flag in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("paper,margin", [("a5", "102"), ("a4", "200"), ("us-letter", "137")])
+@pytest.mark.parametrize(
+    "paper,margin",
+    [
+        ("a5", "102"),
+        ("a5", "80"),
+        ("a5", "74"),
+        ("a4", "200"),
+        ("us-letter", "137"),
+        ("us-letter", "110"),
+    ],
+)
 def test_cli_rejects_margin_without_text_area(
     paper: str, margin: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -340,9 +350,11 @@ def test_cli_rejects_margin_without_text_area(
     assert "--margin" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("margin", ["0", "102"])
-def test_cli_accepts_layout_boundaries(example_zip: Path, tmp_path: Path, margin: str) -> None:
-    args = ["--paper", "a3", "--margin", margin, "--max-image-height", "1"]
+@pytest.mark.parametrize("paper,margin", [("a3", "0"), ("a3", "102"), ("a5", "73")])
+def test_cli_accepts_layout_boundaries(
+    example_zip: Path, tmp_path: Path, paper: str, margin: str
+) -> None:
+    args = ["--paper", paper, "--margin", margin, "--max-image-height", "1"]
     assert main([str(example_zip), "-o", str(tmp_path), "--variant", "print", *args]) == 0
 
 

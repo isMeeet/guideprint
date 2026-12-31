@@ -26,7 +26,15 @@ from guideprint.typst_writer import Figure, MissingFigure, write_document
 
 log = logging.getLogger(__name__)
 
-PAPER_HEIGHT_MM = {"a4": 297.0, "a5": 210.0, "a3": 420.0, "us-letter": 279.4, "us-legal": 355.6}
+PAPER_SIZES_MM = {
+    "a4": (210.0, 297.0),
+    "a5": (148.0, 210.0),
+    "a3": (297.0, 420.0),
+    "us-letter": (215.9, 279.4),
+    "us-legal": (215.9, 355.6),
+}
+PAPER_WIDTH_MM = {paper: width for paper, (width, _) in PAPER_SIZES_MM.items()}
+PAPER_HEIGHT_MM = {paper: height for paper, (_, height) in PAPER_SIZES_MM.items()}
 
 
 @dataclass(frozen=True)

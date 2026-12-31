@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 from guideprint.export import load_export
-from guideprint.render import RenderOptions, render_note
+from guideprint.render import PAPER_WIDTH_MM, RenderOptions, render_note
 
 log = logging.getLogger(__name__)
 
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--max-image-height must be greater than zero and at most 1")
     if not math.isfinite(args.margin) or args.margin < 0:
         parser.error("--margin must be finite and non-negative")
-    if options.max_image_height_mm <= 0:
+    if options.max_image_height_mm <= 0 or 2 * args.margin >= PAPER_WIDTH_MM[args.paper]:
         parser.error(f"--margin leaves no text area on {args.paper} paper")
 
     with tempfile.TemporaryDirectory(prefix="guideprint-") as tmp:
